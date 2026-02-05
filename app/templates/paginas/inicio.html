@@ -1,11 +1,30 @@
-{% extends "base.html" %}
-
-{% block title %}Inicio{% endblock %}
+{% extends 'base.html' %}
 
 {% block content %}
+<div class="container mt-5">
+    <h1>Bienvenido al Panel de Control</h1>
+    <p class="lead">¿Qué quieres hacer hoy?</p>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm p-3 mb-5 bg-white rounded">
+                <div class="card-body">
+                    <h5 class="card-title">📚 Libros</h5>
+                    <p class="card-text">Gestionar el inventario de la biblioteca.</p>
+                    <a href="{{ url_for('libros.listar') }}" class="btn btn-primary">Ver Libros</a>
+                </div>
+            </div>
+        </div>
 
-
-<h2>Landing page</h2>
-
-
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm p-3 mb-5 bg-white rounded">
+                <div class="card-body">
+                    <h5 class="card-title">👥 Socios</h5>
+                    <p class="card-text">Registrar nuevos miembros para prestar libros.</p>
+                    <a href="{{ url_for('socios.crear') }}" class="btn btn-success">Crear Nuevo Socio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+
+<div class="contenedor-centrado">
+    <div class="tarjeta-login">
+        <h2>Acceso a Biblioteca</h2>
+        
+        <form method="POST" action="">
+            
+            {{ form.hidden_tag() }}
+
+            <div class="grupo-formulario">
+                {{ form.username.label(class="etiqueta") }}
+                {{ form.username(class="input-control", placeholder="Introduce tu usuario") }}
+                
+                {% if form.username.errors %}
+                    <ul class="lista-errores">
+                        {% for error in form.username.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="grupo-formulario">
+                {{ form.password.label(class="etiqueta") }}
+                {{ form.password(class="input-control", placeholder="Introduce tu contraseña") }}
+                
+                {% if form.password.errors %}
+                    <ul class="lista-errores">
+                        {% for error in form.password.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+
+            <div class="botonera">
+                {{ form.submit(class="boton-primario") }}
+            </div>
+        </form>
+        
+        <p class="nota-ayuda">
+            Usuario admin: <strong>admin</strong> / <strong>123</strong>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

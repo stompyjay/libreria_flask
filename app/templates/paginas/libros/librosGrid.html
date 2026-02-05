@@ -1,16 +1,30 @@
 {% extends "base.html" %}
 
-{% block title %}Libros{% endblock %}
+{% block title %}Libros Grid{% endblock %}
 
 {% block content %}
-<h1>Libros</h1>
+<h1>Biblioteca Visual</h1>
 
 <div class="grid-container">
     {% for libro in libros %}
-        <div class="card">
-            <h1>Titulo: {{ libro.titulo }}</h1><div class="autor">Autor: {{ libro.autor }}</div><div class="resumen">{{ libro.resumen }}</div>
+        <div class="card" style="border-left: 5px solid {{ '#2ecc71' if libro.esta_disponible() else '#e74c3c' }};">
+            <h1>{{ libro.titulo }}</h1>
+            <div class="autor">Autor: {{ libro.autor }}</div>
+            
+            <div class="estado" style="margin: 10px 0; font-weight: bold;">
+                {% if libro.esta_disponible() %}
+                    <span style="color: #2ecc71;">✅ Disponible</span>
+                {% else %}
+                    <span style="color: #e74c3c;">📕 Prestado a: {{ libro.socio_prestado.nombre }}</span>
+                {% endif %}
+            </div>
+
+            <div class="resumen">{{ libro.resumen }}</div>
+            
+            <div style="margin-top: auto; padding-top: 10px;">
+                <a href="{{ url_for('libros.detalle', id=libro.id) }}" style="text-decoration: none; color: var(--secondary);">Editar / Ver</a>
+            </div>
         </div>
     {% endfor %}
-    </div>
-
+</div>
 {% endblock %}

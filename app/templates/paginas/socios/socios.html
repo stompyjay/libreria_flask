@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Listado de Socios{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h1>👥 Listado de Socios</h1>
+    </div>
+    
+    <div class="col-md-6">
+        <form class="d-flex" action="{{ url_for('socios.listar') }}" method="GET">
+            <input class="form-control me-2" type="search" name="q" 
+                   placeholder="Buscar por nombre o email..." 
+                   value="{{ request.args.get('q', '') }}" aria-label="Search">
+            
+            <button class="btn btn-primary" type="submit">Buscar</button>
+            
+            {% if request.args.get('q') %}
+                <a href="{{ url_for('socios.listar') }}" class="btn btn-outline-secondary ms-2">Limpiar</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for socio in socios %}
+                <tr>
+                    <td>{{ socio.id }}</td>
+                    <td><strong>{{ socio.nombre }}</strong></td>
+                    <td>{{ socio.email }}</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('socios.editar', id=socio.id) }}" class="btn btn-sm btn-primary">
+                            ✏️ Editar
+                        </a>
+
+                        <form action="{{ url_for('socios.eliminar', id=socio.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Seguro que quieres borrar a este socio?');">
+                            <button type="submit" class="btn btn-sm btn-danger">🗑️ Borrar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4">
+                        <p class="text-muted">No se encontraron socios.</p>
+                        {% if request.args.get('q') %}
+                            <a href="{{ url_for('socios.listar') }}" class="btn btn-sm btn-outline-primary">Ver todos</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('socios.crear') }}" class="btn btn-success btn-lg">
+        + Registrar Nuevo Socio
+    </a>
+</div>
+{% endblock %}

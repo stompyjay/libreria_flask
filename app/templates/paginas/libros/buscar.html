@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Buscar Libros{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2>Buscador de Libros</h2>
+    
+    <form method="POST" class="mb-4">
+        {{ form.hidden_tag() }}
+        <div class="input-group">
+            {{ form.palabra_clave(class="form-control", placeholder="Escribe el título...") }}
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+
+    <hr>
+
+    {% if libros %}
+        <h3>Resultados encontrados:</h3>
+        <ul>
+            {% for libro in libros %}
+                <li>
+                    <strong>{{ libro.titulo }}</strong> - {{ libro.autor }}
+                    <a href="{{ url_for('libros.detalle', id=libro.id) }}">Ver detalle</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% elif request.method == 'POST' %}
+        <p>No se encontraron libros con ese título.</p>
+    {% endif %}
+</div>
+{% endblock %}
