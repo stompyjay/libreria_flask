@@ -1,8 +1,10 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, TextAreaField, SubmitField, SelectField
-from wtforms.validators import DataRequired, Length
+# OJO: He añadido IntegerField a los imports
+from wtforms import StringField, TextAreaField, SubmitField, SelectField, IntegerField
+# OJO: He añadido Optional y NumberRange a los imports
+from wtforms.validators import DataRequired, Length, Optional, NumberRange
 
-# 1. Formulario para Crear y Editar (El que ya tenías)
+# 1. Formulario para Crear y Editar
 class LibroForm(FlaskForm):
     titulo = StringField(
         "Título",
@@ -14,30 +16,17 @@ class LibroForm(FlaskForm):
         validators=[DataRequired(), Length(max=100)]
     )
 
-    resumen = TextAreaField(
-        "Resumen",
-       # validators=[Length(min=5, max=1000)]
+    # --- NUEVOS CAMPOS (Que te faltaban) ---
+    genero = StringField(
+        "Género",
+        validators=[Length(max=50)]
     )
+
+    anio = IntegerField(
+        "Año de publicación",
+        validators=[Optional(), NumberRange(min=1000, max=2100)]
+    )
+    # ---------------------------------------
 
     submit = SubmitField("Guardar")
 
-# 2. Formulario para PRESTAR (Nuevo - Obligatorio según rúbrica)
-class PrestamoForm(FlaskForm):
-    # SelectField crea un menú desplegable (<select>)
-    # coerce=int es vital: convierte el valor "1" (string del HTML) a 1 (entero para la BD)
-    socio_id = SelectField(
-        "Seleccionar Socio", 
-        coerce=int, 
-        validators=[DataRequired(message="Debes seleccionar un socio")]
-    )
-    
-    submit = SubmitField("Confirmar Préstamo")
-
-# 3. Formulario para BUSCAR (Nuevo - Obligatorio según rúbrica)
-class BusquedaForm(FlaskForm):
-    palabra_clave = StringField(
-        "Buscar libro",
-        validators=[DataRequired()]
-    )
-    
-    submit = SubmitField("Buscar")

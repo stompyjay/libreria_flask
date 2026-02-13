@@ -6,12 +6,5 @@ class Socio(db.Model):
     nombre = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(100), unique=True, nullable=False)
     
-    # Relación: Un socio puede tener varios libros prestados
-    libros = db.relationship('Libro', backref='socio_prestado', lazy=True)
-
-    def to_dict(self):
-        return {
-            "id": self.id,
-            "nombre": self.nombre,
-            "email": self.email
-        }
+    # RELACIÓN BIDIRECCIONAL
+    libros = db.relationship('Libro', back_populates='socio', lazy=True)

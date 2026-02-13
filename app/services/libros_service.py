@@ -13,17 +13,23 @@ def buscar_libros_por_titulo(titulo):
 def obtener_libro_por_id(id):
     return Libro.query.get_or_404(id)
 
-def crear_libro(titulo, autor, resumen):
-    nuevo_libro = Libro(titulo=titulo, autor=autor, resumen=resumen)
+def crear_libro(titulo, autor, genero, anio):
+    nuevo_libro = Libro(
+        titulo=titulo, 
+        autor=autor, 
+        genero=genero, 
+        anio=anio       
+    )
     db.session.add(nuevo_libro)
     db.session.commit()
     return nuevo_libro
 
-def editar_libro(id, titulo, autor, resumen):
+def editar_libro(id, titulo, autor, genero, anio):
     libro = Libro.query.get_or_404(id)
     libro.titulo = titulo
     libro.autor = autor
-    libro.resumen = resumen
+    libro.genero = genero 
+    libro.anio = anio     
     db.session.commit()
     return libro
 
@@ -55,3 +61,20 @@ def listar_libros_disponibles():
 def listar_libros_prestados():
     # Devuelve libros que TIENEN socio (socio_id no es None)
     return Libro.query.filter(Libro.socio_id != None).all()
+
+
+def listar_socios_con_pendientes():
+    # Join interno: Solo trae socios que aparecen en la tabla de libros
+    return Socio.query.join(Libro).filter(Libro.socio_id == Socio.id).all()
+
+
+def eliminar_libro_logica(id):
+    libro = Libro.query.get_or_404(id)
+    
+    # REGLA R7: Si tiene socio asignado (no es None), NO se puede borrar
+    if libro.socio_id is not None:
+        return False, "No se puede borrar un libro que está prestado."
+    
+    db.session.delete(libro)
+    db.session.commit()
+    return True, "Libro eliminado correctamente."

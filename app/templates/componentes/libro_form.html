@@ -5,7 +5,7 @@
         <label for="{{ form.titulo.id }}">{{ form.titulo.label }}</label>
         {{ form.titulo }}
         {% for error in form.titulo.errors %}
-            <p role="alert">{{ error }}</p>
+            <p role="alert" style="color: red;">{{ error }}</p>
         {% endfor %}
     </div>
 
@@ -13,17 +13,26 @@
         <label for="{{ form.autor.id }}">{{ form.autor.label }}</label>
         {{ form.autor }}
         {% for error in form.autor.errors %}
-            <p role="alert">{{ error }}</p>
+            <p role="alert" style="color: red;">{{ error }}</p>
         {% endfor %}
     </div>
 
     <div>
-        <label for="{{ form.resumen.id }}">{{ form.resumen.label }}</label>
-        {{ form.resumen }}
-        {% for error in form.resumen.errors %}
-            <p role="alert">{{ error }}</p>
+        <label for="{{ form.genero.id }}">{{ form.genero.label }}</label>
+        {{ form.genero }}
+        {% for error in form.genero.errors %}
+            <p role="alert" style="color: red;">{{ error }}</p>
         {% endfor %}
     </div>
+
+    <div>
+        <label for="{{ form.anio.id }}">{{ form.anio.label }}</label>
+        {{ form.anio }}
+        {% for error in form.anio.errors %}
+            <p role="alert" style="color: red;">{{ error }}</p>
+        {% endfor %}
+    </div>
+
 
     {{ form.submit }}
 </form>

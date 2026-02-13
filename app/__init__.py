@@ -11,7 +11,7 @@ def create_app():
     app = Flask(__name__)
     CORS(app)
 
-    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///python.db"
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///python2.db"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False 
     app.config["SECRET_KEY"] = "dev-secret-key" 
 
@@ -45,6 +45,9 @@ def create_app():
     # Nuevo Blueprint de Autenticación
     from app.controllers.auth_controller import auth_bp
     app.register_blueprint(auth_bp)
+    
+    
+    
 
     # --- CREACIÓN DE BASE DE DATOS Y ADMIN ---
     with app.app_context():

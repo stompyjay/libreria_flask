@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request
 from app.forms.socio_form import SocioForm
+from app.services.socios_service import listar_socios_con_pendientes # <--- IMPORTAR ESTO
 # Importamos SOLO los servicios
 from app.services.socios_service import (
     listar_socios, buscar_socios, crear_socio, 
@@ -48,3 +49,8 @@ def eliminar(id):
         flash(mensaje, "danger")
         
     return redirect(url_for('socios.listar'))
+
+@socios_bp.route("/con-prestamos")
+def listado_prestamos():
+    socios = listar_socios_con_pendientes()
+    return render_template("paginas/socios/socios_prestamos.html", socios=socios)

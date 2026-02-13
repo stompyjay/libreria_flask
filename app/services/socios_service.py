@@ -45,3 +45,8 @@ def eliminar_socio_logica(id):
     db.session.delete(socio)
     db.session.commit()
     return True, "Socio eliminado correctamente"
+
+
+def listar_socios_con_pendientes():
+    # Realiza un JOIN entre Socio y Libro para obtener solo los que tienen libros asignados
+    return Socio.query.join(Libro).filter(Libro.socio_id == Socio.id).all()

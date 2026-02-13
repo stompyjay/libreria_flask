@@ -3,15 +3,18 @@ from app import db
 class Libro(db.Model):
     __tablename__ = "libros"
     id = db.Column(db.Integer, primary_key=True)
-    titulo = db.Column(db.String(200), nullable=False)  
+    titulo = db.Column(db.String(200), nullable=False)    
     autor = db.Column(db.String(100), nullable=False)
-    resumen = db.Column(db.Text, nullable=True)
+    
+    # NUEVOS CAMPOS
+    genero = db.Column(db.String(50), nullable=True)
+    anio = db.Column(db.Integer, nullable=True)
 
-    # NUEVO: Clave foránea. Si es NULL, el libro está disponible.
+    # Relación con Socio (se mantiene igual)
     socio_id = db.Column(db.Integer, db.ForeignKey('socios.id'), nullable=True)
+    socio = db.relationship("Socio", back_populates="libros")
 
     def esta_disponible(self):
-        """Lógica equivalente a tu script original"""
         return self.socio_id is None
 
     def to_dict(self):
@@ -19,7 +22,10 @@ class Libro(db.Model):
             "id": self.id,
             "titulo": self.titulo,
             "autor": self.autor,
-            "resumen": self.resumen,
-            "disponible": self.esta_disponible(),
-            "prestado_a": self.socio_prestado.nombre if self.socio_id else None
+            # AÑADIR ESTOS DOS:
+            "genero": self.genero,
+            "anio": self.anio,
+            # -----------------
+            "estado": "Disponible" if self.esta_disponible() else "Prestado",
+            "prestado_a": self.socio.nombre if self.socio else None
         }
